@@ -1,0 +1,11 @@
+ultralytics
+supervision
+opencv-python
+numpy
+huggingface_hub
+fastapi
+uvicorn[standard]
+azure-communication-email
+sqlalchemy
+pyodbc
+dateparser

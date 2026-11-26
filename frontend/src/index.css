@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* Reconix near-black green ground (DESIGN.md) */
+  background-color: #060A08;
+  font-family: theme("fontFamily.sans");
+}
+
+@layer components {
+  .dm-card {
+    @apply rounded-[10px] border border-[#22302A] bg-surface;
+  }
+  .dm-input {
+    @apply w-full rounded-lg border border-[#33443C] bg-[#141C18] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand focus:outline-none;
+  }
+  .dm-label {
+    @apply mb-1 block text-sm font-medium text-slate-300;
+  }
+  /* Filled pill button in the brand accent colour -- the high-emphasis
+     counterpart to the brand guide's outlined "LEARN MORE" CTA (p.11). */
+  .dm-btn-primary {
+    @apply flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-brand-ink transition-colors hover:bg-brand-hi disabled:opacity-50;
+  }
+  /* Outlined pill button, matching the brand guide's "LEARN MORE" CTA style
+     (p.11: rounded outline, brand-accent text/border, transparent fill). */
+  .dm-btn-secondary {
+    @apply flex items-center gap-2 rounded-lg border border-[#33443C] px-3 py-2 text-sm font-medium text-slate-100 transition-colors hover:border-slate-100;
+  }
+  .dm-pill {
+    @apply inline-flex items-center gap-1.5 rounded border px-2.5 py-0.5 text-xs font-medium;
+  }
+  .dm-pill-emerald {
+    @apply dm-pill border-emerald-500/20 bg-emerald-500/10 text-emerald-400;
+  }
+  .dm-pill-amber {
+    @apply dm-pill border-amber-500/20 bg-amber-500/10 text-amber-400;
+  }
+  .dm-pill-red {
+    @apply dm-pill border-red-500/20 bg-red-500/10 text-red-400;
+  }
+  .dm-pill-slate {
+    @apply dm-pill border-white/10 bg-white/5 text-slate-400;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #17e9e4;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
